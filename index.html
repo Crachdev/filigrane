@@ -262,7 +262,9 @@ $('go').onclick = async () => {
       await new Promise(done => setTimeout(done));
       out.addPage([width, height]).drawImage(jpg, { x: 0, y: 0, width, height });
     }
-    const name = baseName + '-filigrane.pdf';
+    // Nom d'origine + date du jour (heure locale)
+    const d = new Date(), two = v => String(v).padStart(2, '0');
+    const name = `${baseName}-filigrane-${two(d.getDate())}-${two(d.getMonth() + 1)}-${d.getFullYear()}.pdf`;
     const pdf = new File([await out.save()], name, { type: 'application/pdf' });
     const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent));
     if (ios && navigator.canShare?.({ files: [pdf] })) {
